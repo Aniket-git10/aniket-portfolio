@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://aniket-portfolio-drab-omega.vercel.app/sitemap.xml
