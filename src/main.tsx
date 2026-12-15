@@ -7,6 +7,77 @@ const linkedin = 'https://www.linkedin.com/in/aniket-atole-b60533322';
 const email = 'aniketatole4@gmail.com';
 const base = import.meta.env.BASE_URL;
 
+type IconProps = {
+  size?: number;
+  strokeWidth?: number;
+};
+
+function Icon({
+  size = 15,
+  strokeWidth = 1.75,
+  children,
+}: IconProps & { children: React.ReactNode }) {
+  return (
+    <svg
+      className="icon"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+const ArrowUpRight = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M7 7h10v10" />
+    <path d="M7 17 17 7" />
+  </Icon>
+);
+
+const ArrowDownRight = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="m7 7 10 10" />
+    <path d="M17 7v10H7" />
+  </Icon>
+);
+
+const ArrowDown = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M12 5v14" />
+    <path d="m19 12-7 7-7-7" />
+  </Icon>
+);
+
+const ArrowUp = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="m5 12 7-7 7 7" />
+    <path d="M12 19V5" />
+  </Icon>
+);
+
+const CheckIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M20 6 9 17l-5-5" />
+  </Icon>
+);
+
+const AsteriskIcon = (props: IconProps) => (
+  <Icon size={14} strokeWidth={1.75} {...props}>
+    <path d="M12 4v16" />
+    <path d="M4 12h16" />
+    <path d="m6.34 6.34 11.32 11.32" />
+    <path d="m17.66 6.34-11.32 11.32" />
+  </Icon>
+);
+
 const projects = [
   {
     name: 'OpsForge',
@@ -207,8 +278,8 @@ function App() {
               {s}
             </a>
           ))}
-          <a className="navcv" href={base + 'resume.pdf'} download>
-            Resume ↗
+          <a className="navcv icon-link" href={base + 'resume.pdf'} download>
+            Resume <ArrowUpRight size={14} />
           </a>
         </nav>
       </header>
@@ -229,11 +300,11 @@ function App() {
               interactive experiences with AI and computer vision.
             </p>
             <div className="actions">
-              <a className="primary" href="#work">
-                Explore my work ↘
+              <a className="primary icon-link" href="#work">
+                Explore my work <ArrowDownRight size={16} strokeWidth={2} />
               </a>
-              <a className="secondary" href={base + 'resume.pdf'} download>
-                Download resume ↓
+              <a className="secondary icon-link" href={base + 'resume.pdf'} download>
+                Download resume <ArrowDown size={16} strokeWidth={2} />
               </a>
             </div>
           </div>
@@ -260,9 +331,9 @@ function App() {
 
         <div className="strip">
           <span>FULL STACK DEVELOPMENT</span>
-          <span>✳</span>
+          <AsteriskIcon />
           <span>AI APPLICATIONS</span>
-          <span>✳</span>
+          <AsteriskIcon />
           <span>COMPUTER VISION</span>
         </div>
 
@@ -292,12 +363,12 @@ function App() {
                     ))}
                   </div>
                   <div className="links">
-                    <a href={p.repo} target="_blank" rel="noreferrer">
-                      Source code ↗
+                    <a className="icon-link" href={p.repo} target="_blank" rel="noreferrer">
+                      Source code <ArrowUpRight size={15} strokeWidth={2} />
                     </a>
                     {p.live && (
-                      <a href={p.live} target="_blank" rel="noreferrer">
-                        Live demo ↗
+                      <a className="icon-link" href={p.live} target="_blank" rel="noreferrer">
+                        Live demo <ArrowUpRight size={15} strokeWidth={2} />
                       </a>
                     )}
                   </div>
@@ -396,25 +467,33 @@ function App() {
             <em>something together.</em>
           </h2>
           <p>Open to internships, collaborations and interesting conversations.</p>
-          <a className="primary" href={'mailto:' + email}>
-            Get in touch ↗
+          <a className="primary icon-link" href={'mailto:' + email}>
+            Get in touch <ArrowUpRight size={16} strokeWidth={2} />
           </a>
           <button
             type="button"
-            className="secondary"
+            className="secondary icon-link"
             aria-live="polite"
             onClick={handleCopyEmail}
           >
-            {copied ? 'Email copied ✓' : 'Copy email'}
+            {copied ? (
+              <>
+                Email copied <CheckIcon size={15} strokeWidth={2} />
+              </>
+            ) : (
+              'Copy email'
+            )}
           </button>
           <div className="contact-links">
             <a href="tel:+917499135082">+91 7499135082</a>
-            <a href={'mailto:' + email}>{email} ↗</a>
-            <a href={linkedin} target="_blank" rel="noreferrer">
-              LinkedIn ↗
+            <a className="icon-link" href={'mailto:' + email}>
+              {email} <ArrowUpRight size={15} />
             </a>
-            <a href={github} target="_blank" rel="noreferrer">
-              GitHub ↗
+            <a className="icon-link" href={linkedin} target="_blank" rel="noreferrer">
+              LinkedIn <ArrowUpRight size={15} />
+            </a>
+            <a className="icon-link" href={github} target="_blank" rel="noreferrer">
+              GitHub <ArrowUpRight size={15} />
             </a>
           </div>
         </section>
@@ -423,7 +502,9 @@ function App() {
       <footer>
         <span>© {new Date().getFullYear()} Aniket Atole</span>
         <div>
-          <a href="#top">Back to top ↑</a>
+          <a className="icon-link" href="#top">
+            Back to top <ArrowUp size={15} />
+          </a>
         </div>
       </footer>
     </>
