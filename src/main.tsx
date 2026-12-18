@@ -450,6 +450,14 @@ function App() {
               </div>
             </article>
             <article>
+              <span>CERTIFICATION · DEC 2026</span>
+              <div>
+                <h3>micro1 Certified</h3>
+                <p>Issued by micro1</p>
+                <p className="muted">Outstanding Performance in micro1's AI Interview</p>
+              </div>
+            </article>
+            <article>
               <span>CERTIFICATION</span>
               <div>
                 <h3>Apna College</h3>
